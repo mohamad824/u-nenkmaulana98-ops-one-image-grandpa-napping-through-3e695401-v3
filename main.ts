@@ -14,7 +14,7 @@ function pidx(x, y) {
 }
 
 function blend(ii, r, g, b, a) {
-  const alpha = a / 255;
+  const alpha = (a === undefined ? 255 : a) / 255;
   const ia = 1 - alpha;
   IMG[ii] = (IMG[ii] * ia + r * alpha) | 0;
   IMG[ii + 1] = (IMG[ii + 1] * ia + g * alpha) | 0;
@@ -35,7 +35,7 @@ function hline(x0, x1, y, c, a) {
       ROW[k * 4] = c[0];
       ROW[k * 4 + 1] = c[1];
       ROW[k * 4 + 2] = c[2];
-      ROW[k * 4 + 3] = c[3];
+       ROW[k * 4 + 3] = c[3] === undefined ? 255 : c[3];
     }
     IMG.set(ROW.subarray(0, len * 4), i);
   } else {
@@ -67,7 +67,7 @@ function fillAll(c) {
     IMG[i] = c[0];
     IMG[i + 1] = c[1];
     IMG[i + 2] = c[2];
-    IMG[i + 3] = c[3];
+    IMG[i + 3] = c[3] === undefined ? 255 : c[3];
   }
 }
 
